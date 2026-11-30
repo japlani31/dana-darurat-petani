@@ -74,7 +74,7 @@ else:
             f"✅ Dana darurat bertahan **{bulan_bertahan:.1f} bulan** — aman!"
         )
 
-    max_bulan = int(np.ceil(bulan_bertahan)) + 3
+    max_bulan = min(int(np.ceil(bulan_bertahan)) + 3, 120)
     bulan_range = list(range(0, max_bulan + 1))
     saldo = [max(0, dana_darurat - defisit * b) for b in bulan_range]
 
@@ -107,7 +107,7 @@ for name, pct in scenarios:
     deficit = pengeluaran_bulanan - inc
     if deficit <= 0:
         continue
-    months = int(np.ceil(dana_darurat / deficit)) + 2
+    months = min(int(np.ceil(dana_darurat / deficit)) + 2, 120)
     b_range = list(range(0, months + 1))
     saldo = [max(0, dana_darurat - deficit * b) for b in b_range]
     fig2.add_trace(go.Scatter(x=b_range, y=saldo, mode="lines", name=name))

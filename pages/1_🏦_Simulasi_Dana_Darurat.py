@@ -40,7 +40,7 @@ c1.metric("Target Dana Darurat", f"Rp {target_dana:,.0f}")
 c2.metric("Tabungan per Bulan", f"Rp {tabungan_bulanan:,.0f}")
 
 if tabungan_bulanan > 0:
-    bulan_tercapai = int(np.ceil(target_dana / tabungan_bulanan))
+    bulan_tercapai = min(int(np.ceil(target_dana / tabungan_bulanan)), 600)
     c3.metric("Waktu Mencapai Target", f"{bulan_tercapai} bulan")
 else:
     bulan_tercapai = 0
