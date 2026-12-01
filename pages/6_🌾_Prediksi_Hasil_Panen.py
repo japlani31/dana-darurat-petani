@@ -97,12 +97,12 @@ st.success(f"Model terlatih — akurasi R² = **{r2:.2f}** (data sintetis 500 sa
 
 st.subheader("Masukkan Kondisi Lahan")
 
-SAYUR_OPTIONS_6 = list(JENIS_SAYUR.keys()) + ["Lainnya"]
+SAYUR_OPTIONS_6 = list(JENIS_SAYUR.keys()) + ["🥗 Sayur Lainnya"]
 
 c1, c2 = st.columns(2)
 with c1:
     sayur_pilihan = st.selectbox("Jenis Sayur", SAYUR_OPTIONS_6)
-    if sayur_pilihan == "Lainnya":
+    if sayur_pilihan == "🥗 Sayur Lainnya":
         st.caption("Pilih sayur yang paling mirip untuk perkiraan hasil panen.")
         sayur = st.selectbox("Pilih sayur yang paling mirip:", list(JENIS_SAYUR.keys()), key="sayur_mirip_6")
     else:

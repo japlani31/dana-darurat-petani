@@ -14,15 +14,15 @@ PRESETS = {
     "🍅 Tomat": {"panen": 5_000_000, "modal": 1_800_000, "dapur": 1_500_000},
 }
 
-st.subheader("Pilih Contoh atau Isi Sendiri")
+st.subheader("Pilih Jenis Sayur")
 
 pilihan = st.selectbox(
     "Jenis Sayur",
-    list(PRESETS.keys()) + ["✏️ Isi Sendiri"],
-    help="Pilih contoh sayur untuk mengisi angka otomatis, atau pilih 'Isi Sendiri' untuk mengisi manual.",
+    list(PRESETS.keys()) + ["🥗 Sayur Lainnya"],
+    help="Pilih contoh sayur untuk mengisi angka otomatis, atau pilih 'Sayur Lainnya' untuk mengisi angka sayur Anda sendiri.",
 )
 
-if pilihan != "✏️ Isi Sendiri":
+if pilihan != "🥗 Sayur Lainnya":
     vals = PRESETS[pilihan]
     default_panen = vals["panen"]
     default_modal = vals["modal"]

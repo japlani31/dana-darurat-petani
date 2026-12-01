@@ -23,7 +23,7 @@ Halaman 1 → 2 → 3 → 4 saling tersambung. Angka yang diisi di satu halaman 
 
 **Cara pakai:**
 - Pilih jenis sayur dari dropdown (Cabai, Kangkung, Tomat) untuk mengisi contoh angka
-- Pilih **"✏️ Isi Sendiri"** kalau sayur Anda tidak ada di daftar
+- Pilih **"🥗 Sayur Lainnya"** kalau sayur Anda tidak ada di daftar
 - **Angka bisa diubah** — langsung ketik di kolom sesuai kondisi keluarga
 - Lihat hasil perhitungan keuntungan bersih di bawah
 
@@ -36,7 +36,7 @@ Halaman 1 → 2 → 3 → 4 saling tersambung. Angka yang diisi di satu halaman 
 **Fungsi:** Menghitung berapa dana darurat yang harus dikumpulkan.
 
 **Cara pakai:**
-- Pilih sumber angka dari dropdown: **"🔗 Lanjutan dari Halaman 1"** (otomatis pakai angka dapur & modal dari Halaman 1), contoh sayur, atau **"✏️ Isi Sendiri"**
+- Pilih sumber angka dari dropdown: **"🔗 Lanjutan dari Halaman 1"** (otomatis pakai angka dapur & modal dari Halaman 1), contoh sayur, atau **"🥗 Sayur Lainnya"**
 - Cek / ubah kebutuhan rumah tangga per bulan
 - Cek / ubah modal tanam ulang
 - Isi **target bulan bertahan** (bebas, misal 3, 4, atau 6 bulan)
@@ -66,7 +66,7 @@ Halaman 1 → 2 → 3 → 4 saling tersambung. Angka yang diisi di satu halaman 
 **Fungsi:** Melihat apa yang terjadi kalau panen gagal.
 
 **Cara pakai:**
-- Pilih **"🔗 Lanjutan dari Halaman 2"** (otomatis pakai dana terkumpul, dapur & modal), contoh sayur, atau **"✏️ Isi Sendiri"**
+- Pilih **"🔗 Lanjutan dari Halaman 2"** (otomatis pakai dana terkumpul, dapur & modal), contoh sayur, atau **"🥗 Sayur Lainnya"**
 - Pilih tingkat gagal panen (25%, 50%, 75%, 100%)
 - Lihat berapa lama dana darurat bisa bertahan
 
@@ -77,7 +77,7 @@ Halaman 1 → 2 → 3 → 4 saling tersambung. Angka yang diisi di satu halaman 
 **Fungsi:** AI memprediksi seberapa besar risiko gagal panen.
 
 **Cara pakai:**
-- Pilih jenis sayur (kalau sayur Anda tidak ada, pilih **Lainnya** lalu pilih sayur yang mirip)
+- Pilih jenis sayur (kalau sayur Anda tidak ada, pilih **"🥗 Sayur Lainnya"** lalu pilih sayur yang mirip)
 - Isi musim, luas lahan, riwayat hama, pengalaman bertani
 - Lihat hasil: Risiko Rendah (hijau), Sedang (kuning), atau Tinggi (merah)
 
@@ -90,7 +90,7 @@ Halaman 1 → 2 → 3 → 4 saling tersambung. Angka yang diisi di satu halaman 
 **Fungsi:** AI memperkirakan berapa kg hasil panen dan pendapatan.
 
 **Cara pakai:**
-- Pilih jenis sayur (ada pilihan **Lainnya** kalau sayur tidak ada di daftar)
+- Pilih jenis sayur (ada pilihan **"🥗 Sayur Lainnya"** kalau sayur tidak ada di daftar)
 - Isi luas lahan, musim, jenis pupuk, pengalaman
 - Lihat perkiraan hasil panen dan pendapatan
 

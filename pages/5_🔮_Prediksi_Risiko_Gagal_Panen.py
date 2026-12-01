@@ -76,12 +76,12 @@ model, le_sayur, le_musim, le_hama = train_risk_model()
 
 st.subheader("Masukkan Kondisi Kebun")
 
-SAYUR_OPTIONS = list(le_sayur.classes_) + ["Lainnya"]
+SAYUR_OPTIONS = list(le_sayur.classes_) + ["🥗 Sayur Lainnya"]
 
 c1, c2 = st.columns(2)
 with c1:
     sayur_pilihan = st.selectbox("Jenis Sayur", SAYUR_OPTIONS)
-    if sayur_pilihan == "Lainnya":
+    if sayur_pilihan == "🥗 Sayur Lainnya":
         st.caption("Sayur Anda tidak ada di daftar? Pilih sayur yang paling mirip untuk perkiraan risiko.")
         sayur = st.selectbox("Pilih sayur yang paling mirip:", list(le_sayur.classes_), key="sayur_mirip")
     else:

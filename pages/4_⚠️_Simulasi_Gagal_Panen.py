@@ -15,14 +15,14 @@ PRESETS = {
 }
 
 LANJUTAN = "🔗 Lanjutan dari Halaman 2"
-ISI_SENDIRI = "✏️ Isi Sendiri"
+ISI_SENDIRI = "🥗 Sayur Lainnya"
 ada_data_h2 = "p2_dapur" in st.session_state
 
 st.subheader("Pilih Sumber Data")
 pilihan4 = st.selectbox(
     "Sumber angka",
     ([LANJUTAN] if ada_data_h2 else []) + list(PRESETS.keys()) + [ISI_SENDIRI],
-    help="Lanjutan: pakai dana terkumpul, dapur & modal dari Halaman 2. Contoh: isi otomatis. Isi Sendiri: ketik manual.",
+    help="Lanjutan: pakai dana terkumpul, dapur & modal dari Halaman 2. Contoh: isi otomatis. Sayur Lainnya: ketik angka sendiri.",
     key="select_preset4",
 )
 if not ada_data_h2:
