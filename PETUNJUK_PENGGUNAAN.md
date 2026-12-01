@@ -16,7 +16,8 @@
 **Fungsi:** Menghitung keuntungan bersih dari hasil panen.
 
 **Cara pakai:**
-- Klik tombol **Cabai**, **Kangkung**, atau **Tomat** untuk mengisi contoh angka
+- Pilih jenis sayur dari dropdown (Cabai, Kangkung, Tomat) untuk mengisi contoh angka
+- Pilih **"✏️ Isi Sendiri"** kalau sayur Anda tidak ada di daftar
 - **Angka bisa diubah** — langsung ketik di kolom sesuai kondisi keluarga
 - Lihat hasil perhitungan keuntungan bersih di bawah
 
@@ -58,7 +59,7 @@
 **Fungsi:** Melihat apa yang terjadi kalau panen gagal.
 
 **Cara pakai:**
-- Klik contoh preset atau isi sendiri
+- Pilih contoh sayur dari dropdown atau pilih **"✏️ Isi Sendiri"**
 - Pilih tingkat gagal panen (25%, 50%, 75%, 100%)
 - Lihat berapa lama dana darurat bisa bertahan
 

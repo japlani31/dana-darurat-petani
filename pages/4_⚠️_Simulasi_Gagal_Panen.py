@@ -14,13 +14,19 @@ PRESETS = {
     "🍅 Tomat": {"terkumpul": 2_000_000, "dapur": 1_500_000, "modal": 1_800_000},
 }
 
-st.subheader("Contoh Cepat")
-cols = st.columns(len(PRESETS))
-for i, (name, vals) in enumerate(PRESETS.items()):
-    if cols[i].button(name, use_container_width=True, key=f"preset4_{i}"):
-        for k, v in vals.items():
-            st.session_state[f"p4_{k}"] = v
-        st.rerun()
+st.subheader("Pilih Contoh atau Isi Sendiri")
+
+pilihan4 = st.selectbox(
+    "Jenis Sayur",
+    list(PRESETS.keys()) + ["✏️ Isi Sendiri"],
+    help="Pilih contoh sayur atau isi sendiri sesuai kondisi keluarga.",
+    key="select_preset4",
+)
+
+if pilihan4 != "✏️ Isi Sendiri":
+    vals4 = PRESETS[pilihan4]
+    for k, v in vals4.items():
+        st.session_state[f"p4_{k}"] = v
 
 st.markdown("---")
 

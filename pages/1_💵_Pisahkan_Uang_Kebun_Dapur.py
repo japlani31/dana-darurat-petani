@@ -14,30 +14,39 @@ PRESETS = {
     "🍅 Tomat": {"panen": 5_000_000, "modal": 1_800_000, "dapur": 1_500_000},
 }
 
-st.subheader("Pilih Contoh Cepat (Bisa Diedit)")
-preset_cols = st.columns(len(PRESETS))
-for i, (name, vals) in enumerate(PRESETS.items()):
-    if preset_cols[i].button(name, use_container_width=True, key=f"preset1_{i}"):
-        st.session_state["p1_panen"] = vals["panen"]
-        st.session_state["p1_modal"] = vals["modal"]
-        st.session_state["p1_dapur"] = vals["dapur"]
-        st.rerun()
+st.subheader("Pilih Contoh atau Isi Sendiri")
+
+pilihan = st.selectbox(
+    "Jenis Sayur",
+    list(PRESETS.keys()) + ["✏️ Isi Sendiri"],
+    help="Pilih contoh sayur untuk mengisi angka otomatis, atau pilih 'Isi Sendiri' untuk mengisi manual.",
+)
+
+if pilihan != "✏️ Isi Sendiri":
+    vals = PRESETS[pilihan]
+    default_panen = vals["panen"]
+    default_modal = vals["modal"]
+    default_dapur = vals["dapur"]
+else:
+    default_panen = st.session_state.get("p1_panen", 0)
+    default_modal = st.session_state.get("p1_modal", 0)
+    default_dapur = st.session_state.get("p1_dapur", 0)
 
 st.markdown("---")
 
 panen = st.number_input(
     "Total Pemasukan Sekali Panen (Rp)",
-    value=st.session_state.get("p1_panen", 6_500_000),
+    value=default_panen,
     step=100_000, min_value=0, key="inp_panen",
 )
 modal = st.number_input(
     "Modal Tanam Ulang — Bibit, Pupuk, Obat (Rp)",
-    value=st.session_state.get("p1_modal", 2_500_000),
+    value=default_modal,
     step=100_000, min_value=0, key="inp_modal",
 )
 dapur = st.number_input(
     "Kebutuhan Rumah Tangga / Dapur per Bulan (Rp)",
-    value=st.session_state.get("p1_dapur", 1_800_000),
+    value=default_dapur,
     step=100_000, min_value=0, key="inp_dapur",
 )
 
