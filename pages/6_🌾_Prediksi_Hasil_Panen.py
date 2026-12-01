@@ -5,15 +5,13 @@ import plotly.express as px
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import cross_val_score
 
-st.title("🌾 Prediksi Hasil Panen dengan Machine Learning")
+st.title("🌾 Prediksi Hasil Panen (AI)")
 
 st.markdown("""
-Halaman ini menggunakan **model Machine Learning (Random Forest)** yang dilatih
-dari data sintetis panen sayur untuk memprediksi estimasi hasil panen dan
-pendapatan berdasarkan kondisi lahan Anda.
+Model Machine Learning **(Random Forest Regressor)** memprediksi estimasi hasil panen
+dan pendapatan berdasarkan kondisi lahan Anda.
 """)
 
-# --- Data Sintetis ---
 JENIS_SAYUR = {
     "Kangkung": {"harga_kg": 5_000, "yield_base": 1.5, "siklus_hari": 25},
     "Bayam": {"harga_kg": 8_000, "yield_base": 1.2, "siklus_hari": 30},
@@ -27,6 +25,7 @@ JENIS_SAYUR = {
 
 MUSIM = {"Hujan (Nov-Mar)": 1.1, "Kemarau (Apr-Okt)": 0.85, "Pancaroba": 0.95}
 PUPUK = {"Tanpa Pupuk": 0.6, "Pupuk Organik": 1.0, "Pupuk Kimia": 1.15, "Campuran": 1.1}
+
 
 @st.cache_data
 def generate_training_data(n=500):
@@ -51,7 +50,6 @@ def generate_training_data(n=500):
         noise = rng.normal(1.0, 0.15)
 
         hasil_kg = max(0, base * faktor_musim * faktor_pupuk * faktor_pengalaman * noise)
-        pendapatan = hasil_kg * info["harga_kg"]
 
         records.append({
             "sayur_idx": sayur_list.index(sayur),
@@ -60,13 +58,11 @@ def generate_training_data(n=500):
             "pupuk_idx": pupuk_list.index(pupuk),
             "pengalaman_tahun": pengalaman,
             "hasil_kg": round(hasil_kg, 1),
-            "pendapatan": round(pendapatan),
             "sayur": sayur,
-            "musim": musim,
-            "pupuk": pupuk,
         })
 
     return pd.DataFrame(records)
+
 
 @st.cache_resource
 def train_model(df):
@@ -78,19 +74,20 @@ def train_model(df):
     scores = cross_val_score(model, X, y, cv=5, scoring="r2")
     return model, scores.mean()
 
+
 df = generate_training_data()
 model, r2 = train_model(df)
 
-st.success(f"Model terlatih dengan akurasi R² = **{r2:.2f}** (dari data sintetis 500 sampel)")
+st.success(f"Model terlatih — akurasi R² = **{r2:.2f}** (data sintetis 500 sampel)")
 
-st.header("Masukkan Kondisi Lahan Anda")
+st.subheader("Masukkan Kondisi Lahan")
 
-col1, col2 = st.columns(2)
-with col1:
+c1, c2 = st.columns(2)
+with c1:
     sayur = st.selectbox("Jenis Sayur", list(JENIS_SAYUR.keys()))
     luas = st.number_input("Luas Lahan (m²)", value=200, min_value=10, max_value=5000, step=10)
-    pengalaman = st.number_input("Pengalaman Bertani (tahun)", value=5, min_value=1, max_value=30)
-with col2:
+    pengalaman = st.slider("Pengalaman Bertani (tahun)", 1, 30, 5)
+with c2:
     musim = st.selectbox("Musim Saat Ini", list(MUSIM.keys()))
     pupuk = st.selectbox("Jenis Pupuk", list(PUPUK.keys()))
 
@@ -99,11 +96,8 @@ musim_list = list(MUSIM.keys())
 pupuk_list = list(PUPUK.keys())
 
 X_input = np.array([[
-    sayur_list.index(sayur),
-    luas,
-    musim_list.index(musim),
-    pupuk_list.index(pupuk),
-    pengalaman,
+    sayur_list.index(sayur), luas,
+    musim_list.index(musim), pupuk_list.index(pupuk), pengalaman,
 ]])
 
 pred_kg = max(0, model.predict(X_input)[0])
@@ -113,20 +107,22 @@ siklus = info["siklus_hari"]
 panen_per_tahun = int(365 / siklus)
 pendapatan_tahunan = pred_pendapatan * panen_per_tahun
 
-st.header("Hasil Prediksi")
+st.markdown("---")
+st.subheader("Hasil Prediksi")
 
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Prediksi Hasil", f"{pred_kg:.1f} kg")
-c2.metric("Pendapatan/Panen", f"Rp {pred_pendapatan:,.0f}")
-c3.metric("Siklus Panen", f"{siklus} hari")
-c4.metric("Estimasi/Tahun", f"Rp {pendapatan_tahunan:,.0f}")
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Hasil Panen", f"{pred_kg:.1f} kg")
+m2.metric("Pendapatan/Panen", f"Rp {pred_pendapatan:,.0f}")
+m3.metric("Siklus Panen", f"{siklus} hari")
+m4.metric("Estimasi/Tahun", f"Rp {pendapatan_tahunan:,.0f}")
 
-st.markdown(f"""
-> **Catatan:** Harga {sayur} diasumsikan **Rp {info['harga_kg']:,}/kg** (harga rata-rata).
-> Dengan siklus panen **{siklus} hari**, bisa panen **~{panen_per_tahun}x/tahun**.
-""")
+st.caption(
+    f"Harga {sayur} diasumsikan Rp {info['harga_kg']:,}/kg (rata-rata). "
+    f"Siklus {siklus} hari → ~{panen_per_tahun}x panen/tahun."
+)
 
-st.header("Perbandingan Potensi Sayuran")
+st.markdown("---")
+st.subheader("Perbandingan Potensi Semua Sayur")
 
 comparison = []
 for s, info_s in JENIS_SAYUR.items():
@@ -151,4 +147,5 @@ fig = px.bar(
     title=f"Perbandingan Hasil Panen (Lahan {luas} m², {musim})",
     color="Sayur",
 )
+fig.update_layout(height=400)
 st.plotly_chart(fig, use_container_width=True)
