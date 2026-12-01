@@ -12,6 +12,21 @@ Model Machine Learning **(Random Forest Regressor)** memprediksi estimasi hasil 
 dan pendapatan berdasarkan kondisi lahan Anda.
 """)
 
+with st.expander("📊 Dari mana data prediksi ini?"):
+    st.markdown("""
+    Model ini dilatih dengan **500 data simulasi (sintetis)** yang dibuat berdasarkan
+    pola umum pertanian sayur:
+
+    - **Faktor yang diperhitungkan**: jenis sayur, luas lahan, musim, jenis pupuk, pengalaman bertani
+    - **Pola dasar**: setiap sayur punya yield (hasil kg/100m²) dan siklus panen berbeda.
+      Pupuk kimia/campuran meningkatkan hasil; pengalaman menambah efisiensi
+    - **Harga**: menggunakan rata-rata harga pasar sayur di Jawa (bukan harga real-time)
+    - **Algoritma**: Random Forest Regressor (100 pohon keputusan)
+
+    Hasil prediksi bersifat **perkiraan kasar** untuk perencanaan keuangan,
+    bukan ramalan panen pasti.
+    """)
+
 JENIS_SAYUR = {
     "Kangkung": {"harga_kg": 5_000, "yield_base": 1.5, "siklus_hari": 25},
     "Bayam": {"harga_kg": 8_000, "yield_base": 1.2, "siklus_hari": 30},
@@ -82,9 +97,16 @@ st.success(f"Model terlatih — akurasi R² = **{r2:.2f}** (data sintetis 500 sa
 
 st.subheader("Masukkan Kondisi Lahan")
 
+SAYUR_OPTIONS_6 = list(JENIS_SAYUR.keys()) + ["Lainnya"]
+
 c1, c2 = st.columns(2)
 with c1:
-    sayur = st.selectbox("Jenis Sayur", list(JENIS_SAYUR.keys()))
+    sayur_pilihan = st.selectbox("Jenis Sayur", SAYUR_OPTIONS_6)
+    if sayur_pilihan == "Lainnya":
+        st.caption("Pilih sayur yang paling mirip untuk perkiraan hasil panen.")
+        sayur = st.selectbox("Pilih sayur yang paling mirip:", list(JENIS_SAYUR.keys()), key="sayur_mirip_6")
+    else:
+        sayur = sayur_pilihan
     luas = st.number_input("Luas Lahan (m²)", value=200, min_value=10, max_value=5000, step=10)
     pengalaman = st.slider("Pengalaman Bertani (tahun)", 1, 30, 5)
 with c2:

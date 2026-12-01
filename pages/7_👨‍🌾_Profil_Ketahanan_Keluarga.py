@@ -13,6 +13,21 @@ menjadi 3 profil: **Rentan**, **Bertahan**, dan **Tangguh** — dengan saran pen
 dari YBM BRILiaN yang sesuai.
 """)
 
+with st.expander("📊 Dari mana data profiling ini?"):
+    st.markdown("""
+    Model ini dilatih dengan **400 data simulasi (sintetis)** yang menggambarkan
+    variasi kondisi ekonomi keluarga petani:
+
+    - **Data yang digunakan**: pendapatan per panen, pengeluaran rumah tangga,
+      dana darurat terkumpul, jumlah tanggungan, luas lahan, jumlah jenis sayur
+    - **Algoritma**: K-Means Clustering (3 kelompok), data dinormalisasi dengan StandardScaler
+    - **Pengelompokan**: berdasarkan kombinasi semua faktor di atas, terutama
+      besarnya dana darurat dan rasio pendapatan vs pengeluaran
+
+    Data ini **bukan** data keluarga petani sesungguhnya, melainkan simulasi
+    untuk memberi gambaran umum posisi ketahanan ekonomi keluarga.
+    """)
+
 
 @st.cache_resource
 def build_clustering_model():

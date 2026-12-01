@@ -36,7 +36,12 @@ modal = st.number_input(
 )
 
 st.subheader("Lama Bertahan Jika Gagal Panen")
-bulan = st.radio("Pilih target bulan:", [3, 4, 6], horizontal=True, index=0)
+bulan = st.number_input(
+    "Target bulan bertahan (bebas isi)",
+    value=st.session_state.get("p2_bulan", 3),
+    min_value=1, max_value=24, step=1,
+    help="Contoh umum: 3, 4, atau 6 bulan. Silakan isi sesuai kebutuhan keluarga.",
+)
 
 terkumpul = st.number_input(
     "Dana Darurat yang Sudah Terkumpul Sekarang (Rp)",

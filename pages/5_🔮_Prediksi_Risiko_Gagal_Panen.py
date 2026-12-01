@@ -57,13 +57,35 @@ Model Machine Learning memberikan **peringatan dini** kapan dana cadangan
 harus diperbesar sebelum musim tanam berikutnya.
 """)
 
+with st.expander("📊 Dari mana data prediksi ini?"):
+    st.markdown("""
+    Model ini **bukan** menggunakan data dari kebun Anda. Model dilatih dengan
+    **600 data simulasi (sintetis)** yang dibuat berdasarkan pola umum pertanian sayur
+    di Indonesia:
+
+    - **Faktor risiko**: jenis sayur, musim, luas lahan, riwayat hama, pengalaman bertani
+    - **Pola**: Cabai & Tomat lebih berisiko gagal panen; musim hujan meningkatkan risiko hama;
+      pengalaman bertani menurunkan risiko
+    - **Algoritma**: Random Forest Classifier (100 pohon keputusan)
+
+    Hasil prediksi bersifat **panduan awal**, bukan jaminan. Selalu pertimbangkan
+    kondisi nyata di lahan Anda.
+    """)
+
 model, le_sayur, le_musim, le_hama = train_risk_model()
 
 st.subheader("Masukkan Kondisi Kebun")
 
+SAYUR_OPTIONS = list(le_sayur.classes_) + ["Lainnya"]
+
 c1, c2 = st.columns(2)
 with c1:
-    sayur = st.selectbox("Jenis Sayur", le_sayur.classes_)
+    sayur_pilihan = st.selectbox("Jenis Sayur", SAYUR_OPTIONS)
+    if sayur_pilihan == "Lainnya":
+        st.caption("Sayur Anda tidak ada di daftar? Pilih sayur yang paling mirip untuk perkiraan risiko.")
+        sayur = st.selectbox("Pilih sayur yang paling mirip:", list(le_sayur.classes_), key="sayur_mirip")
+    else:
+        sayur = sayur_pilihan
     musim = st.selectbox("Musim Saat Ini", le_musim.classes_)
     luas = st.number_input("Luas Lahan (m²)", value=200, min_value=10, max_value=2000, step=10)
 

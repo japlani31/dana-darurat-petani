@@ -57,10 +57,10 @@ st.info(
 
 st.markdown("---")
 
-persen_sisih = st.slider(
-    "Persen Keuntungan yang Disisihkan",
-    min_value=5, max_value=40, value=int(round(rekomendasi_pct)), step=5,
-    help=f"Rekomendasi AI: {rekomendasi_pct:.0f}%",
+persen_sisih = st.number_input(
+    "Persen Keuntungan yang Disisihkan (%)",
+    min_value=1, max_value=100, value=int(round(rekomendasi_pct)), step=1,
+    help=f"Rekomendasi AI: {rekomendasi_pct:.0f}%. Silakan ubah sesuai kemampuan keluarga.",
 )
 
 sisih_nominal = int(round(max(0, untung) * persen_sisih / 100))
