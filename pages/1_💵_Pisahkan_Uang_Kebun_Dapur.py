@@ -100,3 +100,6 @@ st.session_state["p1_panen"] = panen
 st.session_state["p1_modal"] = modal
 st.session_state["p1_dapur"] = dapur
 st.session_state["untung_bersih"] = untung_bersih
+
+st.markdown("---")
+st.page_link("pages/2_🎯_Target_Dana_Darurat.py", label="➡️ Lanjut ke Langkah 2: Target Dana Darurat", icon="🎯")

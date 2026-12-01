@@ -14,37 +14,45 @@ PRESETS = {
     "🍅 Tomat": {"terkumpul": 2_000_000, "dapur": 1_500_000, "modal": 1_800_000},
 }
 
-st.subheader("Pilih Contoh atau Isi Sendiri")
+LANJUTAN = "🔗 Lanjutan dari Halaman 2"
+ISI_SENDIRI = "✏️ Isi Sendiri"
+ada_data_h2 = "p2_dapur" in st.session_state
 
+st.subheader("Pilih Sumber Data")
 pilihan4 = st.selectbox(
-    "Jenis Sayur",
-    list(PRESETS.keys()) + ["✏️ Isi Sendiri"],
-    help="Pilih contoh sayur atau isi sendiri sesuai kondisi keluarga.",
+    "Sumber angka",
+    ([LANJUTAN] if ada_data_h2 else []) + list(PRESETS.keys()) + [ISI_SENDIRI],
+    help="Lanjutan: pakai dana terkumpul, dapur & modal dari Halaman 2. Contoh: isi otomatis. Isi Sendiri: ketik manual.",
     key="select_preset4",
 )
+if not ada_data_h2:
+    st.caption("💡 Isi Halaman 1 & 2 dulu agar angka otomatis tersambung ke sini.")
 
-if pilihan4 != "✏️ Isi Sendiri":
-    vals4 = PRESETS[pilihan4]
-    for k, v in vals4.items():
-        st.session_state[f"p4_{k}"] = v
+if pilihan4 == LANJUTAN:
+    d = {k: st.session_state.get(f"p2_{k}", 0) for k in ("terkumpul", "dapur", "modal")}
+    st.info(f"Memakai data Halaman 2: dana terkumpul Rp {d['terkumpul']:,.0f}, dapur Rp {d['dapur']:,.0f}/bulan, modal Rp {d['modal']:,.0f}.")
+elif pilihan4 == ISI_SENDIRI:
+    d = {k: st.session_state.get(f"p4_{k}", 0) for k in ("terkumpul", "dapur", "modal")}
+else:
+    d = PRESETS[pilihan4]
 
 st.markdown("---")
 
 terkumpul = st.number_input(
     "Dana Darurat Saat Ini (Rp)",
-    value=st.session_state.get("p4_terkumpul", st.session_state.get("p2_terkumpul", 1_500_000)),
-    step=500_000, min_value=0,
+    value=d["terkumpul"], step=500_000, min_value=0,
 )
 dapur = st.number_input(
     "Kebutuhan Dapur per Bulan (Rp)",
-    value=st.session_state.get("p4_dapur", st.session_state.get("p2_dapur", 1_800_000)),
-    step=100_000, min_value=100_000,
+    value=max(100_000, d["dapur"]), step=100_000, min_value=100_000,
 )
 modal = st.number_input(
     "Modal Tanam Ulang (Rp)",
-    value=st.session_state.get("p4_modal", st.session_state.get("p2_modal", 2_500_000)),
-    step=100_000, min_value=0,
+    value=d["modal"], step=100_000, min_value=0,
 )
+st.session_state["p4_terkumpul"] = terkumpul
+st.session_state["p4_dapur"] = dapur
+st.session_state["p4_modal"] = modal
 
 bulan_target = st.session_state.get("p2_bulan", 3)
 total_target = dapur * bulan_target + modal
@@ -113,3 +121,6 @@ fig.update_layout(
     height=400,
 )
 st.plotly_chart(fig, use_container_width=True)
+
+st.markdown("---")
+st.page_link("pages/5_🔮_Prediksi_Risiko_Gagal_Panen.py", label="➡️ Lanjut ke Langkah 5: Prediksi Risiko Gagal Panen", icon="🔮")

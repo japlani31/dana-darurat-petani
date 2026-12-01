@@ -31,6 +31,14 @@ untung_bersih = st.session_state.get("untung_bersih", 4_000_000)
 total_target = st.session_state.get("total_target", 7_900_000)
 kekurangan = st.session_state.get("kekurangan", 6_400_000)
 
+if "untung_bersih" in st.session_state and "total_target" in st.session_state:
+    st.info(
+        f"🔗 Tersambung dari Halaman 1 & 2: keuntungan bersih Rp {untung_bersih:,.0f}, "
+        f"target dana darurat Rp {total_target:,.0f}, kurang Rp {kekurangan:,.0f}."
+    )
+else:
+    st.caption("💡 Angka di bawah masih contoh. Isi Halaman 1 & 2 dulu agar tersambung otomatis.")
+
 untung = st.number_input(
     "Keuntungan Bersih per Panen (Rp)",
     value=max(0, untung_bersih), step=100_000, min_value=0,
@@ -104,3 +112,6 @@ Kampung Sayur Karjo · YBM BRILiaN
 
 st.code(wa_text, language=None)
 st.caption("Salin teks di atas dan kirim ke WhatsApp pribadi atau grup keluarga.")
+
+st.markdown("---")
+st.page_link("pages/4_⚠️_Simulasi_Gagal_Panen.py", label="➡️ Lanjut ke Langkah 4: Simulasi Gagal Panen", icon="⚠️")

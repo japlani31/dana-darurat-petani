@@ -13,26 +13,44 @@ PRESETS = {
     "🍅 Tomat": {"dapur": 1_500_000, "modal": 1_800_000, "terkumpul": 2_000_000},
 }
 
-st.subheader("Contoh Cepat")
-cols = st.columns(len(PRESETS))
-for i, (name, vals) in enumerate(PRESETS.items()):
-    if cols[i].button(name, use_container_width=True, key=f"preset2_{i}"):
-        st.session_state["p2_dapur"] = vals["dapur"]
-        st.session_state["p2_modal"] = vals["modal"]
-        st.session_state["p2_terkumpul"] = vals["terkumpul"]
-        st.rerun()
+LANJUTAN = "🔗 Lanjutan dari Halaman 1"
+ISI_SENDIRI = "✏️ Isi Sendiri"
+ada_data_h1 = "p1_dapur" in st.session_state
+
+st.subheader("Pilih Sumber Data")
+opsi = ([LANJUTAN] if ada_data_h1 else []) + list(PRESETS.keys()) + [ISI_SENDIRI]
+pilihan = st.selectbox(
+    "Sumber angka",
+    opsi,
+    help="Lanjutan: pakai angka dapur & modal dari Halaman 1. Contoh: isi otomatis. Isi Sendiri: ketik manual.",
+    key="select_preset2",
+)
+if not ada_data_h1:
+    st.caption("💡 Isi Halaman 1 dulu agar angka dapur & modal otomatis tersambung ke sini.")
+
+if pilihan == LANJUTAN:
+    d_dapur = st.session_state["p1_dapur"]
+    d_modal = st.session_state["p1_modal"]
+    d_terkumpul = st.session_state.get("p2_terkumpul", 0)
+    st.info(f"Memakai data Halaman 1: dapur Rp {d_dapur:,.0f}/bulan, modal tanam Rp {d_modal:,.0f}.")
+elif pilihan == ISI_SENDIRI:
+    d_dapur = st.session_state.get("p2_dapur", 0)
+    d_modal = st.session_state.get("p2_modal", 0)
+    d_terkumpul = st.session_state.get("p2_terkumpul", 0)
+else:
+    d_dapur = PRESETS[pilihan]["dapur"]
+    d_modal = PRESETS[pilihan]["modal"]
+    d_terkumpul = PRESETS[pilihan]["terkumpul"]
 
 st.markdown("---")
 
 dapur = st.number_input(
     "Kebutuhan Rumah Tangga per Bulan (Rp)",
-    value=st.session_state.get("p2_dapur", st.session_state.get("p1_dapur", 1_800_000)),
-    step=100_000, min_value=0,
+    value=d_dapur, step=100_000, min_value=0,
 )
 modal = st.number_input(
     "Modal Tanam Ulang Sekali Siklus (Rp)",
-    value=st.session_state.get("p2_modal", st.session_state.get("p1_modal", 2_500_000)),
-    step=100_000, min_value=0,
+    value=d_modal, step=100_000, min_value=0,
 )
 
 st.subheader("Lama Bertahan Jika Gagal Panen")
@@ -45,7 +63,7 @@ bulan = st.number_input(
 
 terkumpul = st.number_input(
     "Dana Darurat yang Sudah Terkumpul Sekarang (Rp)",
-    value=st.session_state.get("p2_terkumpul", 1_500_000),
+    value=d_terkumpul,
     step=100_000, min_value=0,
 )
 
@@ -94,3 +112,6 @@ st.session_state["p2_bulan"] = bulan
 st.session_state["total_target"] = total_target
 st.session_state["kekurangan"] = kekurangan
 st.session_state["rasio_kesiapan"] = rasio
+
+st.markdown("---")
+st.page_link("pages/3_💰_Sisihkan_Keuntungan.py", label="➡️ Lanjut ke Langkah 3: Sisihkan Keuntungan", icon="💰")

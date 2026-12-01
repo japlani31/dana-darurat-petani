@@ -11,6 +11,12 @@
 
 ---
 
+## Alur Pemakaian (Saling Tersambung)
+
+Halaman 1 → 2 → 3 → 4 saling tersambung. Angka yang diisi di satu halaman otomatis terbawa ke halaman berikutnya. Di bawah setiap halaman ada tombol **"➡️ Lanjut ke Langkah berikutnya"**.
+
+---
+
 ## Halaman 1 — Pisahkan Uang Kebun & Dapur
 
 **Fungsi:** Menghitung keuntungan bersih dari hasil panen.
@@ -30,8 +36,9 @@
 **Fungsi:** Menghitung berapa dana darurat yang harus dikumpulkan.
 
 **Cara pakai:**
-- Isi kebutuhan rumah tangga per bulan
-- Isi modal tanam ulang
+- Pilih sumber angka dari dropdown: **"🔗 Lanjutan dari Halaman 1"** (otomatis pakai angka dapur & modal dari Halaman 1), contoh sayur, atau **"✏️ Isi Sendiri"**
+- Cek / ubah kebutuhan rumah tangga per bulan
+- Cek / ubah modal tanam ulang
 - Isi **target bulan bertahan** (bebas, misal 3, 4, atau 6 bulan)
 - Isi dana yang sudah terkumpul
 - Lihat berapa persen kesiapan keluarga
@@ -59,7 +66,7 @@
 **Fungsi:** Melihat apa yang terjadi kalau panen gagal.
 
 **Cara pakai:**
-- Pilih contoh sayur dari dropdown atau pilih **"✏️ Isi Sendiri"**
+- Pilih **"🔗 Lanjutan dari Halaman 2"** (otomatis pakai dana terkumpul, dapur & modal), contoh sayur, atau **"✏️ Isi Sendiri"**
 - Pilih tingkat gagal panen (25%, 50%, 75%, 100%)
 - Lihat berapa lama dana darurat bisa bertahan
 
